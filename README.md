@@ -35,6 +35,8 @@ There are many IDE package outputs under `packages.x86_64-linux`.
 
 The default package output is set to be the same as `ide-lts-2026`.
 
+Note: You can choose whether to use the official Steam runtime, or a Nix-built mock. For every package listed here `packages.x86_64-linux.x`, you can instead access `packages.x86_64-linux.withOfficialSteamRuntime.x`.
+
 Complete list:
 ```
 LTS:
@@ -84,18 +86,23 @@ If you want, you can also access the LTS runtimes by adding an entry with `https
 
 ## Technical Details
 
-GameMaker requires the [Steam Runtime 1 'scout' SDK](https://gitlab.steamos.cloud/steamrt/scout/sdk) to run games. The Steam runtime is basically a collection of libraries and utilities packaged in an FHS file structure (so it has a `/bin`, `/usr`, `/lib`, and so on).
-During compilation, GameMaker will invoke `chroot` to change the current root directory to the Steam runtime folder and perform the building process there, so it happens in a predictable environment (as doing that avoids relying on any libraries and utilities from your system, so it should be the same for everyone).
+GameMaker requires the [Steam Runtime 1 'scout' SDK](https://gitlab.steamos.cloud/steamrt/scout/sdk) to run games. 
+The Steam runtime is basically a collection of libraries and utilities packaged in an FHS file structure (so it has a `/bin`, `/usr`, `/lib`, and so on).
 
-I wanted to avoid having the packages download the entire Steam runtime, so instead, the packages have GameMaker run in its own FHS environment (using `pkgs.buildFHSEnv`) and they fetch and build just the libraries and utilities that are needed (which is much cleaner).
+For some build tasks, GameMaker will invoke `chroot` to change the current root directory to the Steam runtime folder and perform the process there. These tasks include creating AppImages and YYC compilation.
 
-To avoid the `chroot`, in the FHS environment `/opt/steam-runtime` (the default directory GameMaker expects the Steam runtime to be in) is symlinked to `/`, making the `chroot` do nothing, and so GameMaker will perform the building in our FHS environment instead.
+This is particularly important, because running a game through the IDE is done by creating an AppImage and running it (and YYC is cool too).
+So, there is a great motivation to see if this flake could take care of the Steam runtime setup automatically.
 
-You can still download and specify the Steam runtime location manually in Preferences > Platform Settings > Ubuntu, and everything will still work.
-If you want to do that, the latest image (which GameMaker links in their [guide](https://github.com/YoYoGames/GameMaker-Bugs/wiki/Ubuntu-GMS2)) is available [here](https://repo.steampowered.com/steamrt-images-scout/snapshots/latest-steam-client-general-availability/com.valvesoftware.SteamRuntime.Sdk-amd64,i386-scout-sysroot.tar.gz).
+By default, a "mock" version of the Steam runtime is created using regular packages from Nixpkgs (and a few custom-made ones, see the openssl-debian and curl-debian folders).
+
+The IDE packages have GameMaker run in its own FHS environment (using `pkgs.buildFHSEnv`), and in it, `/opt/steam-runtime` (the default directory GameMaker expects the Steam runtime to be in) is symlinked to that mock version.
+
+You can still use the official Steam runtime, as specified in the IDEs section. I don't think there'll be any advantage/disadvantage. In fact, I'm not really sure why I implemented both options. 
 
 ## TODO
-- Have all packages reuse the same FHS environment. If that's not possible/unideal, there are a few libraries only needed for some versions but not others, and those should only be included when necessary
+- There are a few libraries only needed for some versions of the IDE but not others, and those should only be included when necessary.
+- The online manual doesn't work (middle-clicking any function just takes you to the start page). Switching to the offline manual and downloading it when prompted does, though.
 - Audio playback in the IDE has crackles, for any file imported from a non .wav format
 - ~~The IDE does not kill the currently running game process when pressing stop/play/debug~~
   This issue was fixed in the v2026.200.0.1217 Beta, will remove this line once it makes its way into LTS
