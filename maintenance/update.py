@@ -276,8 +276,10 @@ print("Written to ides.lock")
 with open(f"{repo_folder}/README.md", "r") as f:
 	lines = f.readlines()
 for i in range(len(lines)):
-	if lines[i].startswith("`ide-latest-beta` is currently on version v"):
-		lines[i] = f"`ide-latest-beta` is currently on version v{ide_lockfile["beta"]["version"]}\n"
+	if lines[i].startswith("`ide-lts-2026` is currently on version v"):
+		lines[i] = f"`ide-lts-2026` is currently on version v{ide_lockfile["lts-2026"]["version"]}.\n"
+	if lines[i].startswith("`ide-latest` is currently on version v"):
+		lines[i] = f"`ide-latest-beta` is currently on version v{ide_lockfile["beta"]["version"]}.\n"
 with open(f"{repo_folder}/README.md", "w") as f:
 	f.writelines(lines)
-print("I updated the README for you too for the beta version. Thank me later.")
+print("I updated the README for you too. Thank me later.")

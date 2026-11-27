@@ -2039,6 +2039,23 @@
             "url": "https://gms.yoyogames.com/c99c2dd8-b808-4702-95b7-2c64318b164e.zip"
         }
     },
+    "2026.1.1.30": {
+        "enclosure": {
+            "password": "AWMzOuinS1HPkgpq+Yku1w==",
+            "sha256": "6c21ccc80fdcf1b4b0fd085dcc403630dd05f98ed8d1baf97b1ace2246d2edd1",
+            "url": "https://gms.yoyogames.com/05d4433a-433b-4b4d-b35a-be4d8830ed99.zip"
+        },
+        "runner": {
+            "password": "fix4kOcFxXhu2HFDvLNB/Q==",
+            "sha256": "9a288c4726d79080496f5052dd44a853f703b774372482eeacb3dfb86307473e",
+            "url": "https://gms.yoyogames.com/50807861-3002-4434-a60f-a5f0800a25e9.zip"
+        },
+        "tools": {
+            "password": "/v3SXdPlGndGH5VSCOPYGg==",
+            "sha256": "97ebe28f7c776ed940977f428536cadd55d4f316018615e4904eb02e3d237d7d",
+            "url": "https://gms.yoyogames.com/3608bfcb-3b09-48cb-a65b-6e88f6b5af89.zip"
+        }
+    },
     "2026.100.0.1046": {
         "enclosure": {
             "password": "oYOrwQ8fStUmomDEKTrvTw==",
