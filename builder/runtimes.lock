@@ -2259,5 +2259,22 @@
             "sha256": "91a42fccfdb48ac0d1e1faf2a80225adfad70e8a2ba9574ee10d15ad5c926e85",
             "url": "https://gms.yoyogames.com/ae48f28a-ea58-41a4-a432-ae613a94ac0e.zip"
         }
+    },
+    "2026.200.0.1145": {
+        "enclosure": {
+            "password": "y7a5lZmm5wTv8rW3DgYMIg==",
+            "sha256": "6c97c525f3d2a8a16b0b7c94b890edd5f326b4ec7afaa41796bff4d4c2538cd5",
+            "url": "https://gms.yoyogames.com/10019ab6-2779-40e9-90e3-224dfaa29d01.zip"
+        },
+        "runner": {
+            "password": "zXNi4itrREkA3EVb+lAKWQ==",
+            "sha256": "2f6b1eb45ec539cb496e6e306477f2433d1101d5b21d86fe6cad25f13565053e",
+            "url": "https://gms.yoyogames.com/7de5c8a2-f6b5-4598-b6ee-b91e5e2d6264.zip"
+        },
+        "tools": {
+            "password": "h81iuGLVSxWT17KZHs7/Rw==",
+            "sha256": "bd178163196fb9931f10f554599043dd434042a6fc4ecfc35e9b175da5fde899",
+            "url": "https://gms.yoyogames.com/19875a5f-71ff-40f0-9851-169ec72d30d6.zip"
+        }
     }
 }

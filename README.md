@@ -31,7 +31,7 @@ There are many IDE package outputs under `packages.x86_64-linux`.
 
 `ide-lts-2026` is currently on version v2026.1.1.34.
 
-`ide-latest-beta` is currently on version v2026.100.0.1199.
+`ide-latest-beta` is currently on version v2026.200.0.1217.
 
 The default package output is set to be the same as `ide-lts-2026`.
 
@@ -96,9 +96,9 @@ If you want to do that, the latest image (which GameMaker links in their [guide]
 
 ## TODO
 - Have all packages reuse the same FHS environment. If that's not possible/unideal, there are a few libraries only needed for some versions but not others, and those should only be included when necessary
-- The online manual doesn't work (middle-clicking any function just takes you to the start page). Switching to the offline manual and downloading it when prompted does, though.
 - Audio playback in the IDE has crackles, for any file imported from a non .wav format
-- The IDE does not kill the currently running game process when pressing stop/play/debug
+- ~~The IDE does not kill the currently running game process when pressing stop/play/debug~~
+  This issue was fixed in the v2026.200.0.1217 Beta, will remove this line once it makes its way into LTS
 - Have runtimes be managed by the flake
 (Should be possible, would be cool. I imagine each IDE package would by default include the runtime package for Ubuntu matching that version, and you could override it with whatever you want)
 - GMRT support (As in, without setup. Maybe its components could be made into Nix derivations if how the GameMaker Package Manager downloads them is understood) (I have no idea if it's possible to run GMRT the intended way with this flake. I tried for a bit but it seemed to not be Fun)

@@ -278,7 +278,7 @@ with open(f"{repo_folder}/README.md", "r") as f:
 for i in range(len(lines)):
 	if lines[i].startswith("`ide-lts-2026` is currently on version v"):
 		lines[i] = f"`ide-lts-2026` is currently on version v{ide_lockfile["lts-2026"]["version"]}.\n"
-	if lines[i].startswith("`ide-latest` is currently on version v"):
+	if lines[i].startswith("`ide-latest-beta` is currently on version v"):
 		lines[i] = f"`ide-latest-beta` is currently on version v{ide_lockfile["beta"]["version"]}.\n"
 with open(f"{repo_folder}/README.md", "w") as f:
 	f.writelines(lines)
