@@ -144,6 +144,8 @@
               (fakeAppImage appimagetool) # appimagetool
               squashfs-tools # mksquashfs
               desktop-file-utils # desktop-file-validate
+              zip
+              unzip
             ]
             # we must clear LD_LIBRARY_PATH for linuxdeploy and bash when the official steam runtime is used,
             # otherwise, they look for libraries in the steam runtime before the steam store, which causes issues (GLIBC version)
@@ -286,7 +288,6 @@
               '';
 
               extraBwrapArgs =
-                if true then
                   # We cannot simply symlink to the nix store because
                   # one gamemaker chroots into the steam runtime, that symlink point "outside" root,
                   # which does not work. So we bind it with bubblewrap instead
@@ -294,9 +295,7 @@
                     "--ro-bind"
                     "/nix/store"
                     "/opt/steam-runtime/nix/store"
-                  ]
-                else
-                  [ ];
+                  ];
               profile = ''
                 export PATH=$PATH:/bin:/usr/bin
                 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lib
@@ -312,27 +311,21 @@
         in
         ide;
 
-      #       genericGameMakerFHSEnv = makeGameMakerEnv {
-      #         name = "gamemaker-env";
-      #         runScript = "bash";
-      #       };
-      #
-      #       dev = pkgs.mkShell {
-      #         shellHook = ''
-      #           exec ${genericGameMakerFHSEnv}/bin/gamemaker-env
-      #         '';
-      #       };
-      #
-      #       igorFHSEnv = pkgs.buildFHSEnv {
-      #         name = "igor-env";
-      #         targetPkgs = pkgs: igorPackages;
-      #       };
-      #
-      #       igor = pkgs.mkShell {
-      #         shellHook = ''
-      #           exec ${igorFHSEnv}/bin/igor-env
-      #         '';
-      #       };
+      
+      gameShell = pkgs.mkShell {
+        shellHook = ''
+          export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath (getRunnerPackages pkgs)};
+        '';      
+      };
+      igorFHSEnv = pkgs.buildFHSEnv {
+        name = "igor-env";
+        targetPkgs = pkgs: getIdePackages { inherit pkgs; wrappedClearLibraryPath = false; };
+      };
+      igorShell = pkgs.mkShell {
+        shellHook = ''
+          exec ${igorFHSEnv}/bin/igor-env
+        '';
+      };
       ideLockfile = builtins.fromJSON (builtins.readFile ./ides.lock);
       ides = {
         ide-2023-4-0-84 = makeGameMakerPackageVariants {
@@ -399,8 +392,9 @@
     in
     {
       devShells.x86_64-linux = {
-        #default = dev;
-        #igor = igor;
+        default = igorShell;
+        igor = igorShell;
+        game = gameShell;
       };
 
       packages.x86_64-linux = {

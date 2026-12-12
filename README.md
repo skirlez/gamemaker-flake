@@ -3,8 +3,8 @@ A Nix flake for GameMaker, and for playing/building GameMaker games.
 
 This flake has:
 - Package outputs for different IDE versions
-- A shell in the same environment used for the IDE, so you can run games
-- A more lightweight shell that can run Igor for building from the terminal
+- A shell that can run GameMaker games not built for NixOS
+- A shell that can run Igor for building from the terminal
 - Support for VM and YYC building, with no setup required!
 - A project builder output (W.I.P! See below)
 
@@ -60,10 +60,10 @@ The project builder output is available in `packages.x86_64-linux.buildGameMaker
 It only needs an attribute `src`. For more information, see the [builder](https://github.com/skirlez/gamemaker-flake/tree/main/builder) folder and it's README.
 
 ### Devshells
-The devshell outputs are under devShells.x86_64-linux.
+The devshell outputs are under devShells.x86_64-linux. The default is `igor`.
 
-- `default` (Same FHS environment that the IDE builds and runs games in)
-- `igor` (Minimal FHS environment required to run Igor)
+- `game`: Non-FHS shell, puts all required libraries for the runner in `LD_LIBRARY_PATH`. To use this to run a game not built for NixOS, you probably want to enable Nix-ld.
+- `igor`: Minimal FHS environment required to run Igor.
 
 
 ### Internal-Normal packages
