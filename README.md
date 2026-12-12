@@ -31,7 +31,7 @@ There are many IDE package outputs under `packages.x86_64-linux`.
 
 `ide-lts-2026` is currently on version v2026.1.1.34.
 
-`ide-latest-beta` is currently on version v2026.200.0.1217.
+`ide-latest-beta` is currently on version v2026.200.0.1231.
 
 The default package output is set to be the same as `ide-lts-2026`.
 
