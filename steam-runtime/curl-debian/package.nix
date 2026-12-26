@@ -3,6 +3,10 @@
   stdenv,
   lib,
   gnutls,
+  nettle,
+  cmake,
+  openssl,
+  pkg-config
 }:
 let
   debianPatchesSource = builtins.fetchTarball {
@@ -28,18 +32,23 @@ stdenv.mkDerivation {
   };
   strictDeps = true;
   patches = debianPatches;
+  nativeBuildInputs = [
+    cmake
+    pkg-config
+  ];
   configureFlags = [
     "--enable-versioned-symbols"
     "--disable-manual"
-    "--with-gnutls=${lib.getDev gnutls}"
   ];
   buildInputs = [
     gnutls
+    openssl
+    nettle
   ];
 
   # grab only what we need
   installPhase = ''
     mkdir -p $out/lib
-    cp lib/.libs/libcurl.so $out/lib/libcurl-gnutls.so.4
+    cp lib/libcurl.so $out/lib/libcurl-gnutls.so.4
   '';
 }
