@@ -99,7 +99,7 @@
         pkgs:
         with pkgs;
         [
-          # on LTS 2026, needs to boot:
+          # on LTS 2026, needs these to boot:
           icu
           libpulseaudio
           openssl
@@ -108,6 +108,9 @@
           zlib
           libGL
 
+          # 2024.13:
+          openal
+          
           # 2023.4:
           freetype
           gtk3
