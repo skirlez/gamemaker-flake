@@ -6,7 +6,7 @@
   nettle,
   cmake,
   openssl,
-  pkg-config
+  pkg-config,
 }:
 let
   debianPatchesSource = builtins.fetchTarball {

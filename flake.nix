@@ -110,7 +110,7 @@
 
           # 2024.13:
           openal
-          
+
           # 2023.4:
           freetype
           gtk3
@@ -251,6 +251,9 @@
             ];
             dontAutoPatchelf = true;
             dontStrip = true;
+
+            # we only want to patchelf this native libraries folder,
+            # it seems to mess up on the .NET dlls
             fixupPhase = ''
               runHook preFixup
               autoPatchelf $out/bin/x86_64/Vendor
@@ -271,9 +274,20 @@
               runHook postInstall
             '';
           };
+          icon = (
+            pkgs.makeDesktopItem {
+              name = "gamemaker-${version}";
+              exec = "gamemaker-${version}";
+              icon = "gamemaker-${version}";
+              desktopName = "GameMaker ${displayNameInsert}v${version}";
+              categories = [ "Development" ];
+              comment = "2D Game Engine IDE";
+              startupWMClass = "GameMaker";
+            }
+          );
           ide = (
             pkgs.buildFHSEnv {
-              pname = "gamemaker";
+              name = "gamemaker-${version}";
               inherit version;
               targetPkgs =
                 pkgs:
@@ -281,6 +295,14 @@
                   inherit pkgs;
                   wrappedClearLibraryPath = useOfficialSteamRuntime;
                 };
+
+              extraInstallCommands = ''
+                mkdir -p $out/share/applications
+                mkdir -p $out/share/icons/hicolor/256x256/apps
+                cp ${ideUnwrapped}/bin/GameMaker.png $out/share/icons/hicolor/256x256/apps/gamemaker-${version}.png
+
+                cp ${icon}/share/applications/* $out/share/applications
+              '';
               extraBuildCommands = ''
                 mkdir -p $out/opt/steam-runtime
                 cd ${steamRuntime}
@@ -291,14 +313,14 @@
               '';
 
               extraBwrapArgs =
-                  # We cannot simply symlink to the nix store because
-                  # one gamemaker chroots into the steam runtime, that symlink point "outside" root,
-                  # which does not work. So we bind it with bubblewrap instead
-                  [
-                    "--ro-bind"
-                    "/nix/store"
-                    "/opt/steam-runtime/nix/store"
-                  ];
+                # We cannot simply symlink to the nix store because
+                # one gamemaker chroots into the steam runtime, that symlink point "outside" root,
+                # which does not work. So we bind it with bubblewrap instead
+                [
+                  "--ro-bind"
+                  "/nix/store"
+                  "/opt/steam-runtime/nix/store"
+                ];
               profile = ''
                 export PATH=$PATH:/bin:/usr/bin
                 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lib
@@ -314,15 +336,19 @@
         in
         ide;
 
-      
       gameShell = pkgs.mkShell {
         shellHook = ''
           export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath (getRunnerPackages pkgs)};
-        '';      
+        '';
       };
       igorFHSEnv = pkgs.buildFHSEnv {
         name = "igor-env";
-        targetPkgs = pkgs: getIdePackages { inherit pkgs; wrappedClearLibraryPath = false; };
+        targetPkgs =
+          pkgs:
+          getIdePackages {
+            inherit pkgs;
+            wrappedClearLibraryPath = false;
+          };
       };
       igorShell = pkgs.mkShell {
         shellHook = ''
